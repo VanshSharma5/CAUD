@@ -112,13 +112,13 @@ publication status (`draft`/`published`/`archived`, plus a separate
 ## 6. Deployment architecture decision
 
 **Chosen: Astro hybrid output (`output: "hybrid"`) + the official
-`@astrojs/cloudflare` adapter, deployed as a Cloudflare Worker serving
-prerendered static assets, with only the contact API and generated feed/
-search-index endpoints rendered on request.**
+`@astrojs/cloudflare` adapter, deployed to Cloudflare Pages. Pages serves
+prerendered static assets and runs only the contact API and generated feed/
+search-index endpoints as Pages Functions.**
 
 Hybrid output is required by Astro 4's Cloudflare adapter; pages are still
 prerendered by default, while the endpoints that opt out of prerendering
-run in the Worker. Tailwind, MDX, and sitemap integrations are enabled in
+run as Pages Functions. Tailwind, MDX, and sitemap integrations are enabled in
 `astro.config.mjs`. The sitemap integration is pinned to 3.2.1 because
 newer 3.x releases expect a different Astro build-hook shape than this
 Astro 4 project provides.
@@ -129,12 +129,11 @@ Rejected alternatives and why:
   per-request logic; serving them statically from Cloudflare's edge is
   strictly faster and cheaper, and removes an entire class of
   request-time failure modes for pages that don't need them.
-- **Cloudflare Pages (classic) instead of Workers** — functionally similar
-  for this workload, but Cloudflare has been consolidating Pages
-  capabilities into Workers' static-assets feature; building directly on
-  the Workers + static-assets model (as `wrangler.toml`'s `[assets]` block
-  does) avoids depending on a product path Cloudflare is deprecating
-  functionality toward.
+- **Cloudflare Workers with static assets instead of Pages** — also
+  suitable for this workload, but this repository is being configured for
+  Pages because the deployment environment is a Pages project. The Pages
+  adapter output is deployed with `wrangler pages deploy`, not
+  `wrangler deploy`.
 - **D1 from day one** — rejected per explicit instruction; no query pattern
   exists yet to design a schema against, and the repository layer makes
   adding it later a contained change.
@@ -161,5 +160,7 @@ Rejected alternatives and why:
   not the structured field. This keeps `resolveRelated`'s return type
   honest (`CollectionEntry<ContentType>[]`) rather than a loosely-typed
   union.
-- The master instructions list both "Cloudflare Pages or Workers" as
-  acceptable; Workers (via `@astrojs/cloudflare`) was chosen per §6 above.
+- The deployment target was changed from Workers to Pages to match the
+  configured Cloudflare project; both use the official
+  `@astrojs/cloudflare` adapter, but require distinct Wrangler config and
+  deploy commands.

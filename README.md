@@ -19,7 +19,7 @@ for the full architecture, `PROGRESS.md` for what's done vs. pending, and
 ## Stack
 
 Astro (hybrid output; static pages by default) · TypeScript (strict) · Tailwind CSS · Markdown/MDX
-content collections · Zod validation · Cloudflare Workers (via
+content collections · Zod validation · Cloudflare Pages (via
 `@astrojs/cloudflare`) · GitHub Actions.
 
 ## Getting started
@@ -89,14 +89,20 @@ write-up of the same.
   the frontmatter schema in `src/schemas/content.schema.ts`. Run `npm run
   validate:content` before pushing.
 
-## Deployment (Cloudflare Workers)
+## Deployment (Cloudflare Pages)
 
-1. Create the Cloudflare Workers project (or let `wrangler deploy` create it
-   on first run) and two environments, `preview` and `production` (see
-   `wrangler.toml`).
-2. Set secrets via `wrangler secret put <NAME> --env <env>`:
-   - `TURNSTILE_SECRET_KEY`
-   - `CONTACT_WEBHOOK_URL` (optional)
+1. Create a Cloudflare Pages project named `caud` with `main` as its
+   production branch. Set the build command to `npm run build` and the
+   output directory to `dist`. The checked-in `wrangler.toml` configures
+   the same output directory and Pages Functions compatibility settings.
+   If using Cloudflare's build pipeline with a custom deploy command, replace
+   `npx wrangler deploy` with
+   `npx wrangler pages deploy ./dist --project-name=caud --branch="$CF_PAGES_BRANCH"`.
+   Use either that pipeline or the GitHub Actions deploy workflow below, not
+   both.
+2. Set `TURNSTILE_SECRET_KEY` and optional `CONTACT_WEBHOOK_URL` as Pages
+   Function secrets in the Cloudflare dashboard, separately for Production
+   and Preview as appropriate.
 3. Set the public Turnstile site key as a build-time env var
    (`PUBLIC_TURNSTILE_SITE_KEY`) in your CI secrets/repo variables — it's
    safe to expose client-side by design.
@@ -106,12 +112,15 @@ write-up of the same.
    `.github/workflows/deploy.yml` and `SECURITY.md` → "Protected deployment
    branches".
 5. Push to `main` — validation, tests, and build run first; deployment only
-   proceeds if they pass.
+   proceeds if they pass. Pull requests from branches in this repository
+   deploy to Pages preview URLs; forks are not deployed because GitHub does
+   not expose repository secrets to fork workflows.
 
 Manual deploy (after `npm run build`):
 
 ```bash
-npx wrangler deploy --env preview      # or --env production
+npx wrangler pages deploy ./dist --project-name=caud --branch=main
+# Use --branch=<your-branch> to create a preview deployment.
 ```
 
 ## Known limitations
@@ -120,6 +129,5 @@ See `SECURITY.md` → "Known limitations" and `PROGRESS.md` → "Pending /
 out of scope" for the authoritative list. Headline items: no real
 authentication/admin dashboard yet (by design, see
 `src/content/essays/the-cost-of-a-dashboard-you-dont-need-yet.md`), the
-in-Worker rate limiter is per-isolate rather than globally consistent, and
-this build has not been executed against a real npm registry in this
-environment.
+Pages Function rate limiter is per-isolate rather than globally consistent,
+and production deployment still requires Cloudflare account configuration.

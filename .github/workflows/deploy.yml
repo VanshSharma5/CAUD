@@ -75,7 +75,7 @@ jobs:
 
   deploy-preview:
     name: Deploy preview (pull requests)
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -87,12 +87,12 @@ jobs:
         with:
           name: dist
           path: dist
-      - name: Deploy to Cloudflare Workers (preview environment)
+      - name: Deploy to Cloudflare Pages (preview branch)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --env preview
+          command: pages deploy ./dist --project-name=caud --branch=${{ github.head_ref }}
 
   deploy-production:
     name: Deploy production (main only)
@@ -108,9 +108,9 @@ jobs:
         with:
           name: dist
           path: dist
-      - name: Deploy to Cloudflare Workers (production environment)
+      - name: Deploy to Cloudflare Pages (production)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --env production
+          command: pages deploy ./dist --project-name=caud --branch=main

@@ -18,7 +18,7 @@ any of this in production.
 | Rate limiting | `src/lib/security/rateLimit.ts`, applied in `src/pages/api/contact.ts` | `tests/unit/security.test.ts`, executed directly |
 | Turnstile (bot mitigation) on the contact form | `src/components/ContactForm.astro` (client widget) + `src/lib/security/turnstile.ts` (server-side re-verification) | Code review — requires real Cloudflare Turnstile keys to test live; not executable in this environment |
 | Secure headers + restrictive CSP | `src/lib/security/headers.ts`, applied via `src/middleware.ts` (dynamic routes) and `public/_headers` (static routes) | `tests/unit/security.test.ts`; cross-check between the two sources enforced by `scripts/validate-content.mjs` |
-| No secrets in frontend code or Git | `.env.example` only; `.gitignore` excludes `.env*`; secrets set via `wrangler secret put` | Manual review of `.gitignore` and every `import.meta.env.PUBLIC_*` usage |
+| No secrets in frontend code or Git | `.env.example` only; `.gitignore` excludes `.env*`; Pages Function secrets configured in Cloudflare | Manual review of `.gitignore` and every `import.meta.env.PUBLIC_*` usage |
 | Secure environment variable management | Secret vs. public vars split in `.env.example` comments and `src/env.d.ts` | Manual review |
 | Dependency / supply-chain auditing | `npm audit` step in `.github/workflows/deploy.yml` | Not executed in this environment (no registry access) — runs in CI on first push |
 | Protected deployment branches / CI permissions | `.github/workflows/deploy.yml` — `permissions: contents: read` by default, production deploy gated behind a GitHub Environment (requires manual setup — see README "Deployment") | Not independently verifiable until the GitHub Environment is configured by the repo owner |
@@ -38,7 +38,7 @@ that feature doesn't get built without it.
 
 ## Known limitations (documented, not hidden)
 
-1. **Rate limiting is per-Worker-isolate, not globally consistent.**
+1. **Rate limiting is per-Pages-Function isolate, not globally consistent.**
    Cloudflare can run multiple isolates behind one route; this in-app
    limiter's in-memory Map is per-isolate. For real production traffic,
    pair it with Cloudflare's own edge-level Rate Limiting Rules (configured

@@ -14,7 +14,7 @@
 - [x] Security hardening: CSP + security headers (middleware for dynamic routes, `public/_headers` for static, kept in sync and cross-checked by the validator), rate limiting, Turnstile server-side verification, CSRF origin-check, honeypot field, Zod validation on the one write endpoint, safe-Markdown-rendering module for future use
 - [x] Tests: Vitest unit tests for schemas, repositories, rate limiter, CSP, Markdown sanitization
 - [x] Content/config validation script (`scripts/validate-content.mjs`) — catches invalid frontmatter, duplicate slugs, broken asset refs, dangling relatedSlugs, and CSP drift between the two header sources
-- [x] CI/CD: GitHub Actions workflow (validate → test → build → deploy-preview/production), Cloudflare Workers wrangler config with separate preview/production environments
+- [x] CI/CD: GitHub Actions workflow (validate → test → build → deploy-preview/production) targeting Cloudflare Pages; Wrangler config points at `dist`
 - [x] Documentation: README, PROJECT_SPEC, SECURITY, this file
 
 ## In progress
@@ -46,10 +46,27 @@ Verified on 2026-12-07 in the current environment:
 
 **Still not executed:** a live Cloudflare/Turnstile environment and the Cloudflare production deployment. Automated accessibility tooling remains pending.
 
+The Cloudflare deployment target is Pages. GitHub Actions uses
+`wrangler pages deploy`; a Pages project named `caud` with `main` as its
+production branch must exist before CI deployments can succeed.
+
+Pages migration checks on 2026-12-07:
+- `npx wrangler pages deploy --help` — confirmed Pages deploy command and flags.
+- `npm run typecheck` — passed after Astro regenerated collection types during
+  the build.
+- `npm run build` — passed.
+- `npm run validate:content` — failed on the existing uppercase slug in
+  `src/content/notes/kubernetes.md`.
+- `npm test` — 33/34 passed; the existing service repository test expects a
+  slug that is not present in the service data.
+- No live Cloudflare deployment was attempted; project/account configuration
+  is required to verify it.
+
 ## Last successful build
 - Status: **Passed**
 - Last validated step: `npm run build` → 41 pages and adapter output built
-- Full sequence run: `npm run validate:content && npm run typecheck && npm test && npm run build`
+- Earlier full sequence: `npm run validate:content && npm run typecheck && npm test && npm run build`
+  (see the Pages migration checks above for the latest results)
 
 ## Resume instructions
 

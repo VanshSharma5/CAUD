@@ -1,34 +1,7 @@
-# Cloudflare Workers deployment config for the Astro Cloudflare adapter.
-# Docs: https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/
-# and https://docs.astro.build/en/guides/integrations-guide/cloudflare/
+# Cloudflare Pages config for the Astro Cloudflare adapter.
+# Deploy the generated Pages output with `wrangler pages deploy ./dist`.
 
 name = "caud"
-main = "./dist/_worker.js/index.js"
+pages_build_output_dir = "./dist"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
-
-# Prerendered assets from hybrid output; the Worker also handles routes that
-# opt out of prerendering, such as /api/contact.
-[assets]
-directory = "./dist"
-binding = "ASSETS"
-
-# --- Environments -----------------------------------------------------
-# Keep preview and production separated, per the master instructions.
-# Create these with: wrangler deploy --env preview / --env production
-# or via the Cloudflare dashboard's Pages/Workers environment settings.
-
-[env.preview]
-name = "caud-preview"
-
-[env.production]
-name = "caud-production"
-
-# --- Secrets (set via `wrangler secret put <NAME>`, never committed) --
-# TURNSTILE_SECRET_KEY   - Cloudflare Turnstile server-side secret
-# CONTACT_WEBHOOK_URL    - optional: where validated contact submissions are
-#                          forwarded (e.g. an email-sending service webhook)
-#
-# --- Vars (safe to keep non-secret, still not committed as real values) -
-# [vars]
-# PUBLIC_TURNSTILE_SITE_KEY = "replace-with-real-site-key"
