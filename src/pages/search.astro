@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { featureFlags } from "@config/features";
+
+if (!featureFlags.search) {
+  return Astro.redirect("/", 302);
+}
+---
+
+<BaseLayout
+  title="Search"
+  description="Search across people, services, workshops, and published content on CAUD."
+  path="/search"
+  noindex={true}
+>
+  <div class="container-page max-w-3xl py-16">
+    <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Search</h1>
+    <div class="mt-6">
+      <label for="search-input" class="sr-only">Search CAUD</label>
+      <input
+        id="search-input"
+        type="search"
+        data-search-input
+        placeholder="Search people, services, workshops, notes, docs…"
+        class="w-full rounded-lg border border-slate-300 px-4 py-3 text-base dark:border-slate-700 dark:bg-slate-900"
+      />
+      <p data-search-status role="status" aria-live="polite" class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        Loading search index…
+      </p>
+    </div>
+    <div data-search-results class="mt-6 grid gap-4 sm:grid-cols-2"></div>
+  </div>
+</BaseLayout>
+
+<script src="/scripts/search.js" is:inline></script>

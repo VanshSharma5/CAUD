@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="CAUD">
+  <rect width="1200" height="630" fill="#0f1840"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#g)" opacity="0.6"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3366ff"/>
+      <stop offset="100%" stop-color="#0f1840"/>
+    </linearGradient>
+  </defs>
+  <text x="80" y="340" font-family="Arial, sans-serif" font-size="96" font-weight="800" fill="#ffffff">CAUD</text>
+  <text x="80" y="400" font-family="Arial, sans-serif" font-size="32" fill="#c7d6ff">Where builders, designers, and mentors level each other up</text>
+</svg>

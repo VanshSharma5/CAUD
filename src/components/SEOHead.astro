@@ -1,0 +1,65 @@
+---
+import { siteConfig } from "@config/site";
+import { seoDefaults } from "@config/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  /** Canonical path, e.g. "/people/amara-osei" — absolute URL is derived
+   * from siteConfig.url so it's never hand-typed per page. */
+  path: string;
+  type?: "website" | "article" | "profile";
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+}
+
+const {
+  title,
+  description = seoDefaults.defaultDescription,
+  ogImage = seoDefaults.defaultOgImage,
+  path,
+  type = "website",
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  author,
+} = Astro.props;
+
+const pageTitle = title
+  ? seoDefaults.titleTemplate.replace("%s", title)
+  : seoDefaults.defaultTitle;
+
+const canonicalUrl = new URL(path, siteConfig.url).toString();
+const absoluteOgImage = new URL(ogImage, siteConfig.url).toString();
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
+<meta name="author" content={author ?? siteConfig.name} />
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={absoluteOgImage} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:locale" content={siteConfig.locale} />
+<meta property="og:image:alt" content={title ?? siteConfig.name} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+{author && <meta property="article:author" content={author} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteOgImage} />
+{
+  seoDefaults.twitterHandle && (
+    <meta name="twitter:site" content={seoDefaults.twitterHandle} />
+  )
+}

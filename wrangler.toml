@@ -1,0 +1,7 @@
+# Cloudflare Pages config for the Astro Cloudflare adapter.
+# Deploy the generated Pages output with `wrangler pages deploy ./dist`.
+
+name = "caud"
+pages_build_output_dir = "./dist"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]

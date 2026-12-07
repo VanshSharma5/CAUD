@@ -1,0 +1,28 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  /** Base path without trailing slash, e.g. "/blog" — page 1 is that path
+   * itself, later pages are `${basePath}/page/2` etc. */
+  basePath: string;
+}
+const { currentPage, totalPages, basePath } = Astro.props;
+
+function hrefFor(page: number): string {
+  return page <= 1 ? basePath : `${basePath}/page/${page}`;
+}
+---
+
+{totalPages > 1 && (
+  <nav aria-label="Pagination" class="mt-10 flex items-center justify-between">
+    {currentPage > 1 ? (
+      <a href={hrefFor(currentPage - 1)} class="btn-secondary">&larr; Newer</a>
+    ) : <span></span>}
+    <p class="text-sm text-slate-500 dark:text-slate-400">
+      Page {currentPage} of {totalPages}
+    </p>
+    {currentPage < totalPages ? (
+      <a href={hrefFor(currentPage + 1)} class="btn-secondary">Older &rarr;</a>
+    ) : <span></span>}
+  </nav>
+)}
