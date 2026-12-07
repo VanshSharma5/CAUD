@@ -9,7 +9,7 @@
 - [x] Design system / reusable components (Header, Footer, cards, Tag, Pagination, ThemeToggle, ContactForm, SEOHead)
 - [x] All routes: home, about, people (+detail), services (+detail), workshops (+detail), notes/docs/blog/essays/posts/tutorials/projects (each index +detail), contact, search, 404
 - [x] Search (build-time JSON index + client-side filter)
-- [x] SEO metadata, sitemap (via @astrojs/sitemap), RSS feed
+- [x] SEO metadata, robots directives, sitemap (via @astrojs/sitemap), RSS feed, Open Graph/Twitter metadata, canonical URLs, and JSON-LD structured data
 - [x] Light/dark theme (class-based, no-flash inline bootstrap, CSP-safe external scripts)
 - [x] Security hardening: CSP + security headers (middleware for dynamic routes, `public/_headers` for static, kept in sync and cross-checked by the validator), rate limiting, Turnstile server-side verification, CSRF origin-check, honeypot field, Zod validation on the one write endpoint, safe-Markdown-rendering module for future use
 - [x] Tests: Vitest unit tests for schemas, repositories, rate limiter, CSP, Markdown sanitization
@@ -30,6 +30,8 @@
 ## Verification status (read this before trusting "done")
 
 Verified on 2026-12-07 in the current environment:
+
+- SEO update verification: `npm run validate:content` passed; `npm run typecheck` passed; `npm test` passed all 34 tests; `npm run build` passed and generated the sitemap, robots.txt, RSS/search endpoints, and SEO-enhanced static pages.
 
 - `npm run validate:content` — passed.
 - `npm run typecheck` — passed.

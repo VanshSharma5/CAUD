@@ -11,6 +11,9 @@ interface Props {
   path: string;
   type?: "website" | "article" | "profile";
   noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
 }
 
 const {
@@ -20,6 +23,9 @@ const {
   path,
   type = "website",
   noindex = false,
+  publishedTime,
+  modifiedTime,
+  author,
 } = Astro.props;
 
 const pageTitle = title
@@ -33,7 +39,8 @@ const absoluteOgImage = new URL(ogImage, siteConfig.url).toString();
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
-{noindex && <meta name="robots" content="noindex,nofollow" />}
+<meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large"} />
+<meta name="author" content={author ?? siteConfig.name} />
 
 <meta property="og:type" content={type} />
 <meta property="og:title" content={pageTitle} />
@@ -42,6 +49,10 @@ const absoluteOgImage = new URL(ogImage, siteConfig.url).toString();
 <meta property="og:image" content={absoluteOgImage} />
 <meta property="og:site_name" content={siteConfig.name} />
 <meta property="og:locale" content={siteConfig.locale} />
+<meta property="og:image:alt" content={title ?? siteConfig.name} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+{author && <meta property="article:author" content={author} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={pageTitle} />

@@ -13,10 +13,51 @@ interface Props {
   type?: "website" | "article" | "profile";
   noindex?: boolean;
   path?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, ogImage, type, noindex } = Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  type,
+  noindex,
+  publishedTime,
+  modifiedTime,
+  author,
+  structuredData,
+} = Astro.props;
 const path = Astro.props.path ?? Astro.url.pathname;
+const pageStructuredData = Array.isArray(structuredData)
+  ? structuredData
+  : structuredData
+    ? [structuredData]
+    : [];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: new URL("/images/logos/caud-wordmark.svg", siteConfig.url).toString(),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      description: siteConfig.description,
+      inLanguage: siteConfig.locale,
+      publisher: { "@id": `${siteConfig.url}/#organization` },
+    },
+    ...pageStructuredData,
+  ],
+};
 ---
 
 <!doctype html>
@@ -34,7 +75,18 @@ const path = Astro.props.path ?? Astro.url.pathname;
         href="/rss.xml"
       />
     )}
-    <SEOHead {title} {description} {ogImage} {type} {noindex} path={path} />
+    <SEOHead
+      {title}
+      {description}
+      {ogImage}
+      {type}
+      {noindex}
+      {publishedTime}
+      {modifiedTime}
+      {author}
+      path={path}
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     <!-- External, non-inline script so CSP's script-src stays 'self'-only
          with no nonce bookkeeping — see public/scripts/theme-init.js -->
     <script src="/scripts/theme-init.js" is:inline></script>

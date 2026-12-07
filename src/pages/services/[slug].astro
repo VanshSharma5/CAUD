@@ -5,6 +5,7 @@ import {
   resolveServiceOwner,
   resolveServiceSkills,
 } from "@lib/repositories/services.repository";
+import { siteConfig } from "@config/site";
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -16,6 +17,22 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 const owner = resolveServiceOwner(service);
 const skills = resolveServiceSkills(service);
+const canonicalUrl = `${siteConfig.url}/services/${service.slug}`;
+const structuredData = {
+  "@type": "Service",
+  "@id": `${canonicalUrl}#service`,
+  name: service.title,
+  description: service.description,
+  url: canonicalUrl,
+  provider: {
+    "@type": "Person",
+    name: owner.name,
+    url: `${siteConfig.url}/people/${owner.slug}`,
+  },
+  ...(service.cover
+    ? { image: new URL(service.cover, siteConfig.url).toString() }
+    : {}),
+};
 ---
 
 <BaseLayout
@@ -24,6 +41,8 @@ const skills = resolveServiceSkills(service);
   ogImage={service.cover}
   type="article"
   path={`/services/${service.slug}`}
+  author={owner.name}
+  structuredData={structuredData}
 >
   <article class="container-page max-w-3xl py-16">
     <span class="badge">{service.category}</span>
