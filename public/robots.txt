@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /search
+Disallow: /search-index.json
+
+Sitemap: https://03102005.xyz/sitemap-index.xml

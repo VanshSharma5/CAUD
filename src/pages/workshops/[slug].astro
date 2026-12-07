@@ -6,6 +6,7 @@ import {
   resolveWorkshopHost,
   resolveWorkshopSkills,
 } from "@lib/repositories/workshops.repository";
+import { siteConfig } from "@config/site";
 
 export async function getStaticPaths() {
   const curricula = await getCollection("workshops");
@@ -22,6 +23,32 @@ const { workshop, curriculum } = Astro.props;
 const host = resolveWorkshopHost(workshop);
 const skills = resolveWorkshopSkills(workshop);
 const Curriculum = curriculum ? (await curriculum.render()).Content : null;
+const canonicalUrl = `${siteConfig.url}/workshops/${workshop.slug}`;
+const structuredData = {
+  "@type": "Event",
+  "@id": `${canonicalUrl}#event`,
+  name: workshop.title,
+  description: workshop.summary,
+  url: canonicalUrl,
+  startDate: workshop.date.toISOString(),
+  endDate: new Date(workshop.date.getTime() + workshop.durationMinutes * 60_000).toISOString(),
+  eventAttendanceMode:
+    workshop.format === "online"
+      ? "https://schema.org/OnlineEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  organizer: {
+    "@type": "Person",
+    name: host.name,
+    url: `${siteConfig.url}/people/${host.slug}`,
+  },
+  ...(workshop.cover
+    ? { image: new URL(workshop.cover, siteConfig.url).toString() }
+    : {}),
+  ...(workshop.registrationUrl
+    ? { offers: { "@type": "Offer", url: workshop.registrationUrl } }
+    : {}),
+};
 
 const formatter = new Intl.DateTimeFormat("en", {
   dateStyle: "full",
@@ -35,6 +62,8 @@ const formatter = new Intl.DateTimeFormat("en", {
   ogImage={workshop.cover}
   type="article"
   path={`/workshops/${workshop.slug}`}
+  author={host.name}
+  structuredData={structuredData}
 >
   <article class="container-page max-w-3xl py-16">
     <span class="badge">{workshop.level} &middot; {workshop.format}</span>

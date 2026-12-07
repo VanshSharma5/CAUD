@@ -54,8 +54,8 @@ describe("services.repository", () => {
   });
 
   it("findBySlug resolves a known service", () => {
-    expect(servicesRepository.findBySlug("api-architecture-review")?.title).toBe(
-      "API Architecture Review"
+    expect(servicesRepository.findBySlug("security-focused-code-review")?.title).toBe(
+      "Security-Focused Code Review"
     );
   });
 

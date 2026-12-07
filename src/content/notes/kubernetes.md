@@ -1,6 +1,6 @@
 ---
-title: "Kuberntess"
-slug: "aKuberntes"
+title: "kuberntess"
+slug: "kuberntes"
 summary: "Astro's content collection slug and your frontmatter slug field are two different things — here's why that matters."
 authorId: "jonah-kessler"
 category: "frontend"

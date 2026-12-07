@@ -4,6 +4,7 @@ import type { ContentType } from "@schemas/content.schema";
 import BaseLayout from "./BaseLayout.astro";
 import ContentCard from "@components/ContentCard.astro";
 import { resolveContentAuthor } from "@lib/repositories/content.repository";
+import { siteConfig } from "@config/site";
 
 interface Props {
   entry: CollectionEntry<ContentType>;
@@ -15,6 +16,33 @@ const { Content } = await entry.render();
 const author = resolveContentAuthor(entry);
 
 const formatter = new Intl.DateTimeFormat("en", { dateStyle: "long" });
+const canonicalUrl = `${siteConfig.url}/${basePath}/${entry.slug}`;
+const cover = entry.data.cover
+  ? new URL(entry.data.cover, siteConfig.url).toString()
+  : new URL("/images/content/og-default.svg", siteConfig.url).toString();
+const structuredData = {
+  "@type": "BlogPosting",
+  "@id": `${canonicalUrl}#article`,
+  headline: entry.data.title,
+  description: entry.data.summary,
+  image: [cover],
+  datePublished: entry.data.publishedAt.toISOString(),
+  ...(entry.data.updatedAt
+    ? { dateModified: entry.data.updatedAt.toISOString() }
+    : {}),
+  ...(author
+    ? {
+        author: {
+          "@type": "Person",
+          name: author.name,
+          url: `${siteConfig.url}/people/${author.slug}`,
+        },
+      }
+    : {}),
+  publisher: { "@id": `${siteConfig.url}/#organization` },
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: siteConfig.locale,
+};
 ---
 
 <BaseLayout
@@ -23,6 +51,10 @@ const formatter = new Intl.DateTimeFormat("en", { dateStyle: "long" });
   ogImage={entry.data.cover}
   type="article"
   path={`/${basePath}/${entry.slug}`}
+  publishedTime={entry.data.publishedAt.toISOString()}
+  modifiedTime={entry.data.updatedAt?.toISOString()}
+  author={author?.name}
+  structuredData={structuredData}
 >
   <article class="container-page max-w-3xl py-12">
     <a href={`/${basePath}`} class="text-sm text-brand-600 hover:underline dark:text-brand-400">

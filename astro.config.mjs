@@ -18,7 +18,10 @@ export default defineConfig({
     tailwind({ applyBaseStyles: false }),
     mdx(),
     sitemap({
-      filter: (page) => !page.includes("/api/"),
+      filter: (page) =>
+        !page.includes("/api/") &&
+        !page.endsWith("/404") &&
+        !page.endsWith("/search"),
     }),
   ],
   markdown: {
