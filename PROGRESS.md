@@ -14,7 +14,7 @@
 - [x] Security hardening: CSP + security headers (middleware for dynamic routes, `public/_headers` for static, kept in sync and cross-checked by the validator), rate limiting, Turnstile server-side verification, CSRF origin-check, honeypot field, Zod validation on the one write endpoint, safe-Markdown-rendering module for future use
 - [x] Tests: Vitest unit tests for schemas, repositories, rate limiter, CSP, Markdown sanitization
 - [x] Content/config validation script (`scripts/validate-content.mjs`) — catches invalid frontmatter, duplicate slugs, broken asset refs, dangling relatedSlugs, and CSP drift between the two header sources
-- [x] CI/CD: GitHub Actions workflow (validate → test → build → deploy-preview/production) targeting Cloudflare Pages; Wrangler config points at `dist`
+- [x] GitHub Actions CI: validate content and run strict typecheck/unit tests only; build and Cloudflare deployment are handled externally
 - [x] Documentation: README, PROJECT_SPEC, SECURITY, this file
 
 ## In progress
@@ -48,9 +48,9 @@ Verified on 2026-12-07 in the current environment:
 
 **Still not executed:** a live Cloudflare/Turnstile environment and the Cloudflare production deployment. Automated accessibility tooling remains pending.
 
-The Cloudflare deployment target is Pages. GitHub Actions uses
-`wrangler pages deploy`; a Pages project named `caud` with `main` as its
-production branch must exist before CI deployments can succeed.
+The Cloudflare deployment target is Pages. Build and deployment are handled
+externally, not by `.github/workflows/ci.yml`; a Pages project named `caud`
+with `main` as its production branch must exist before external deployments.
 
 Pages migration checks on 2026-12-07:
 - `npx wrangler pages deploy --help` — confirmed Pages deploy command and flags.

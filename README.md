@@ -91,30 +91,22 @@ write-up of the same.
 
 ## Deployment (Cloudflare Pages)
 
+Building and deployment are handled outside this repository's GitHub Actions
+workflow, for example by Cloudflare Pages' own build pipeline or an external
+CI/CD service.
+
 1. Create a Cloudflare Pages project named `caud` with `main` as its
    production branch. Set the build command to `npm run build` and the
    output directory to `dist`. The checked-in `wrangler.toml` configures
    the same output directory and Pages Functions compatibility settings.
-   If using Cloudflare's build pipeline with a custom deploy command, replace
-   `npx wrangler deploy` with
-   `npx wrangler pages deploy ./dist --project-name=caud --branch="$CF_PAGES_BRANCH"`.
-   Use either that pipeline or the GitHub Actions deploy workflow below, not
-   both.
 2. Set `TURNSTILE_SECRET_KEY` and optional `CONTACT_WEBHOOK_URL` as Pages
    Function secrets in the Cloudflare dashboard, separately for Production
    and Preview as appropriate.
-3. Set the public Turnstile site key as a build-time env var
-   (`PUBLIC_TURNSTILE_SITE_KEY`) in your CI secrets/repo variables — it's
-   safe to expose client-side by design.
-4. In GitHub, set repository secrets `CLOUDFLARE_API_TOKEN` and
-   `CLOUDFLARE_ACCOUNT_ID`, and protect the `production` GitHub Environment
-   with required reviewers (Settings → Environments). See
-   `.github/workflows/deploy.yml` and `SECURITY.md` → "Protected deployment
-   branches".
-5. Push to `main` — validation, tests, and build run first; deployment only
-   proceeds if they pass. Pull requests from branches in this repository
-   deploy to Pages preview URLs; forks are not deployed because GitHub does
-   not expose repository secrets to fork workflows.
+3. Set the public Turnstile site key as a build-time environment variable
+   (`PUBLIC_TURNSTILE_SITE_KEY`) in the external build/deploy system.
+4. Configure production and preview access controls in that external deployment
+   system. This repository's GitHub Actions workflow only validates content,
+   runs the strict TypeScript check, and executes unit tests.
 
 Manual deploy (after `npm run build`):
 
