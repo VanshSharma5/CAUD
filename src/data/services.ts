@@ -3,22 +3,6 @@ import { serviceSchema, type Service } from "@schemas/service.schema";
 /** DATA DISCLOSURE: fictional dummy services — see src/data/people.ts. */
 const raw: Service[] = [
   {
-    id: "cloud-cost-and-reliability-audit",
-    slug: "cloud-cost-and-reliability-audit",
-    title: "Cloud Cost & Reliability Audit",
-    category: "audit",
-    summary:
-      "Find out what your infrastructure actually costs you in dollars and operational risk — and what to fix first.",
-    description:
-      "Diego audits your current cloud setup (AWS or Cloudflare) against your traffic patterns, flags single points of failure, and identifies the top cost-reduction opportunities that don't trade away reliability. Deliverable is a prioritized action list, not a 40-page PDF nobody reads.",
-    ownerId: "diego-fernandez",
-    skillIds: ["aws", "cloudflare", "terraform"],
-    pricing: { model: "fixed", display: "$1,800 flat" },
-    cover: "/images/covers/cloud-cost-audit.svg",
-    featured: true,
-    isDummy: true,
-  },
-  {
     id: "design-system-foundations",
     slug: "design-system-foundations",
     title: "Design System Foundations",
