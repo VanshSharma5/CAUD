@@ -19,7 +19,7 @@ import { workshops } from "@data/workshops";
 
 describe("people.repository", () => {
   it("findBySlug resolves a known dummy person", () => {
-    const person = peopleRepository.findBySlug("amara-osei");
+    const person = peopleRepository.findBySlug("vansh-sharma");
     expect(person?.name).toBe("Amara Osei");
   });
 
@@ -33,7 +33,7 @@ describe("people.repository", () => {
   });
 
   it("resolvePersonSkills drops unknown skill ids rather than throwing", () => {
-    const person = peopleRepository.findBySlug("amara-osei")!;
+    const person = peopleRepository.findBySlug("vansh-sharma")!;
     const withBadSkill = { ...person, skillIds: [...person.skillIds, "nonexistent-skill"] };
     expect(() => resolvePersonSkills(withBadSkill)).not.toThrow();
     const skills = resolvePersonSkills(withBadSkill);

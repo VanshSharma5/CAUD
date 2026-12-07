@@ -2,7 +2,7 @@
 title: "Adding a new person to CAUD without touching a single page"
 slug: "adding-a-new-person-to-caud"
 summary: "A step-by-step tutorial on the only file you need to edit to add a professional profile."
-authorId: "amara-osei"
+authorId: "vansh-sharma"
 category: "architecture"
 tags: ["architecture", "onboarding"]
 status: "published"

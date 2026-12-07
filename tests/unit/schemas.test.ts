@@ -7,8 +7,8 @@ import { contactRequestSchema } from "@schemas/contact.schema";
 
 describe("common.schema", () => {
   it("accepts valid kebab-case ids and slugs", () => {
-    expect(idSchema.safeParse("amara-osei").success).toBe(true);
-    expect(slugSchema.safeParse("amara-osei").success).toBe(true);
+    expect(idSchema.safeParse("vansh-sharma").success).toBe(true);
+    expect(slugSchema.safeParse("vansh-sharma").success).toBe(true);
   });
 
   it("rejects ids/slugs with invalid characters", () => {
@@ -69,7 +69,7 @@ describe("service.schema", () => {
       category: "development",
       summary: "summary",
       description: "description",
-      ownerId: "amara-osei",
+      ownerId: "vansh-sharma",
       pricing: { model: "subscription", display: "$10" },
       isDummy: true,
     });
@@ -84,7 +84,7 @@ describe("workshop.schema", () => {
       slug: "ws",
       title: "Workshop",
       summary: "summary",
-      hostId: "amara-osei",
+      hostId: "vansh-sharma",
       format: "online",
       level: "beginner",
       date: "2027-01-01T00:00:00.000Z",

@@ -10,6 +10,7 @@ export const skillCategorySchema = z.enum([
   "design",
   "data",
   "mentoring",
+  "security",
   "other",
 ]);
 

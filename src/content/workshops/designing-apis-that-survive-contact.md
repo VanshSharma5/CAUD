@@ -2,7 +2,7 @@
 title: "Designing APIs That Survive Contact With Real Clients — curriculum"
 slug: "designing-apis-that-survive-contact"
 summary: "Full session outline for Amara's API design workshop: what's covered, in what order, and what to bring."
-authorId: "amara-osei"
+authorId: "vansh-sharma"
 category: "workshop-curriculum"
 tags: ["apis", "workshops"]
 status: "published"

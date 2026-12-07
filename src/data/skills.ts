@@ -8,7 +8,9 @@ import { skillSchema, type Skill } from "@schemas/skill.schema";
 const raw: Skill[] = [
   { id: "typescript", label: "TypeScript", category: "language" },
   { id: "node", label: "Node.js", category: "backend" },
+  { id: "python", label: "Python", category: "backend" },
   { id: "astro", label: "Astro", category: "frontend" },
+  { id: "fastapi", label: "Fastapi", category: "backend" },
   { id: "react", label: "React", category: "frontend" },
   { id: "tailwind", label: "Tailwind CSS", category: "frontend" },
   { id: "postgres", label: "PostgreSQL", category: "backend" },
@@ -19,7 +21,7 @@ const raw: Skill[] = [
   { id: "terraform", label: "Terraform", category: "devops" },
   { id: "kubernetes", label: "Kubernetes", category: "devops" },
   { id: "ci-cd", label: "CI/CD", category: "devops" },
-  { id: "security-review", label: "Security Review", category: "backend" },
+  { id: "security-review", label: "Security Review", category: "security" },
   { id: "mentoring", label: "Technical Mentoring", category: "mentoring" },
   { id: "data-modeling", label: "Data Modeling", category: "data" },
 ];

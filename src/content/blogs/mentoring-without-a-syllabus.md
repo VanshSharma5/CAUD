@@ -2,7 +2,7 @@
 title: "Mentoring without a syllabus"
 slug: "mentoring-without-a-syllabus"
 summary: "Amara on why her mentoring sessions start from the mentee's actual code instead of a prepared curriculum."
-authorId: "amara-osei"
+authorId: "vansh-sharma"
 category: "mentoring"
 tags: ["mentoring", "career"]
 status: "published"

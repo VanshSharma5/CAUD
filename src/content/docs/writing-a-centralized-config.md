@@ -2,7 +2,7 @@
 title: "How CAUD's centralized configuration works"
 slug: "writing-a-centralized-config"
 summary: "An internal doc explaining the config/schema/data-access split that every other module in CAUD builds on."
-authorId: "amara-osei"
+authorId: "vansh-sharma"
 category: "architecture"
 tags: ["architecture", "configuration"]
 status: "published"

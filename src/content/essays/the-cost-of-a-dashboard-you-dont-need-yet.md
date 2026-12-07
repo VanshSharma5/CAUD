@@ -2,7 +2,7 @@
 title: "The cost of a dashboard you don't need yet"
 slug: "the-cost-of-a-dashboard-you-dont-need-yet"
 summary: "An essay on why CAUD's architecture prepares for an admin dashboard without building one in the prototype."
-authorId: "diego-fernandez"
+authorId: "kartik-sharma"
 category: "architecture"
 tags: ["architecture", "product-decisions"]
 status: "published"

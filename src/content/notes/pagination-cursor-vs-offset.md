@@ -2,7 +2,7 @@
 title: "Cursor pagination vs. offset pagination"
 slug: "pagination-cursor-vs-offset"
 summary: "A quick note on why offset pagination breaks under concurrent writes, and when cursor-based pagination is worth the extra complexity."
-authorId: "amara-osei"
+authorId: "vansh-sharma"
 category: "backend"
 tags: ["apis", "databases", "pagination"]
 status: "published"

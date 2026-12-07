@@ -2,7 +2,7 @@
 title: "CAUD: a config-driven platform for developers, designers, and mentors"
 slug: "caud-platform-prototype"
 summary: "The project write-up for CAUD itself — the architecture decisions behind the platform you're currently reading this on."
-authorId: "diego-fernandez"
+authorId: "kartik-sharma"
 category: "platform"
 tags: ["architecture", "astro", "cloudflare"]
 status: "published"

@@ -8,7 +8,7 @@ const raw: Workshop[] = [
     title: "Designing APIs That Survive Contact With Real Clients",
     summary:
       "A hands-on session on versioning, pagination, and error contracts that don't fall apart under real usage.",
-    hostId: "amara-osei",
+    hostId: "vansh-sharma",
     format: "online",
     level: "intermediate",
     skillIds: ["node", "typescript", "data-modeling"],
@@ -25,7 +25,7 @@ const raw: Workshop[] = [
     title: "Terraform for Small Teams: Just Enough Infrastructure as Code",
     summary:
       "Stop hand-clicking cloud consoles. Diego walks through a minimal Terraform setup a two-person team can maintain.",
-    hostId: "diego-fernandez",
+    hostId: "kartik-sharma",
     format: "online",
     level: "beginner",
     skillIds: ["terraform", "aws", "ci-cd"],
