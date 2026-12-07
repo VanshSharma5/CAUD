@@ -1,0 +1,106 @@
+---
+import { featureFlags } from "@config/features";
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const turnstileEnabled = featureFlags.turnstile && Boolean(turnstileSiteKey);
+---
+
+<form
+  id="contact-form"
+  data-contact-form
+  data-turnstile-enabled={String(turnstileEnabled)}
+  class="flex flex-col gap-4"
+  novalidate
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-200">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        minlength="1"
+        maxlength="120"
+        autocomplete="name"
+        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+      />
+    </div>
+    <div>
+      <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-200">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        maxlength="254"
+        autocomplete="email"
+        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-200">Subject</label>
+    <input
+      id="subject"
+      name="subject"
+      type="text"
+      required
+      minlength="1"
+      maxlength="160"
+      class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+    />
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-200">Message</label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      minlength="1"
+      maxlength="4000"
+      rows="6"
+      class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+    ></textarea>
+  </div>
+
+  <!-- Honeypot field: hidden from sighted users via CSS (not display:none,
+       which some bots skip filling anyway, but kept simple and off-screen
+       rather than visually hidden with opacity, to avoid any chance a
+       screen reader announces it as a real field). A non-empty value here
+       is treated server-side as a bot submission — see
+       src/pages/api/contact.ts. Real users never see or fill this. -->
+  <div aria-hidden="true" class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+    <label for="company">Company</label>
+    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {turnstileEnabled && (
+    <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+  )}
+
+  <div data-contact-form-status role="status" aria-live="polite" class="text-sm"></div>
+
+  <button type="submit" class="btn-primary self-start" data-contact-form-submit>
+    Send message
+  </button>
+
+  <noscript>
+    <p class="text-sm text-amber-700 dark:text-amber-300">
+      This form requires JavaScript to submit securely. Please enable
+      JavaScript, or reach out via one of the links in the footer instead.
+    </p>
+  </noscript>
+</form>
+
+{turnstileEnabled && (
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+    is:inline
+  ></script>
+)}
+<script src="/scripts/contact-form.js" is:inline></script>

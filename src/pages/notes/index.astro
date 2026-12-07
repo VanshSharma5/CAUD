@@ -1,0 +1,23 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ContentCard from "@components/ContentCard.astro";
+import { listPublished } from "@lib/repositories/content.repository";
+
+const entries = await listPublished("notes");
+---
+
+<BaseLayout
+  title="Notes"
+  description="Short, practical notes from CAUD's professionals."
+  path="/notes"
+>
+  <div class="container-page py-16">
+    <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Notes</h1>
+    <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">
+      {entries.length} published notes — quick, focused write-ups.
+    </p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {entries.map((entry) => <ContentCard entry={entry} basePath="notes" />)}
+    </div>
+  </div>
+</BaseLayout>

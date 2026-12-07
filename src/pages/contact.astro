@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ContactForm from "@components/ContactForm.astro";
+import { featureFlags } from "@config/features";
+import { getServiceBySlug } from "@data/services";
+
+const serviceSlug = Astro.url.searchParams.get("service");
+const relatedService = serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch about a service inquiry or general question."
+  path="/contact"
+>
+  <div class="container-page max-w-2xl py-16">
+    <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Contact</h1>
+    {relatedService ? (
+      <p class="mt-2 text-slate-600 dark:text-slate-300">
+        Inquiring about <strong>{relatedService.title}</strong>. Mention this in your message for faster routing.
+      </p>
+    ) : (
+      <p class="mt-2 text-slate-600 dark:text-slate-300">
+        Have a question or want to work with someone on CAUD? Send a message below.
+      </p>
+    )}
+
+    {featureFlags.contactForm ? (
+      <div class="mt-8">
+        <ContactForm />
+      </div>
+    ) : (
+      <p class="mt-8 text-slate-500 dark:text-slate-400">
+        The contact form is temporarily unavailable. Please check back later.
+      </p>
+    )}
+  </div>
+</BaseLayout>

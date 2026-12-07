@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import WorkshopCard from "@components/WorkshopCard.astro";
+import { listUpcomingWorkshops } from "@lib/repositories/workshops.repository";
+import { workshops as allWorkshops } from "@data/workshops";
+
+const upcoming = listUpcomingWorkshops();
+const past = allWorkshops.filter((w) => !upcoming.includes(w));
+---
+
+<BaseLayout
+  title="Workshops"
+  description="Live and recorded workshops hosted by CAUD professionals."
+  path="/workshops"
+>
+  <div class="container-page py-16">
+    <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Workshops</h1>
+    <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">
+      Fictional prototype workshop listings, online, in-person, and hybrid.
+    </p>
+
+    <h2 class="mt-10 text-lg font-semibold text-slate-900 dark:text-white">Upcoming</h2>
+    {upcoming.length > 0 ? (
+      <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {upcoming.map((workshop) => <WorkshopCard workshop={workshop} />)}
+      </div>
+    ) : (
+      <p class="mt-4 text-slate-500 dark:text-slate-400">No upcoming workshops scheduled right now.</p>
+    )}
+
+    {past.length > 0 && (
+      <>
+        <h2 class="mt-12 text-lg font-semibold text-slate-900 dark:text-white">Past</h2>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {past.map((workshop) => <WorkshopCard workshop={workshop} />)}
+        </div>
+      </>
+    )}
+  </div>
+</BaseLayout>

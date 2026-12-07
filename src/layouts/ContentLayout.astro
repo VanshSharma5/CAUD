@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { ContentType } from "@schemas/content.schema";
+import BaseLayout from "./BaseLayout.astro";
+import ContentCard from "@components/ContentCard.astro";
+import { resolveContentAuthor } from "@lib/repositories/content.repository";
+
+interface Props {
+  entry: CollectionEntry<ContentType>;
+  basePath: string;
+  related?: CollectionEntry<ContentType>[];
+}
+const { entry, basePath, related = [] } = Astro.props;
+const { Content } = await entry.render();
+const author = resolveContentAuthor(entry);
+
+const formatter = new Intl.DateTimeFormat("en", { dateStyle: "long" });
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  ogImage={entry.data.cover}
+  type="article"
+  path={`/${basePath}/${entry.slug}`}
+>
+  <article class="container-page max-w-3xl py-12">
+    <a href={`/${basePath}`} class="text-sm text-brand-600 hover:underline dark:text-brand-400">
+      &larr; Back to {basePath}
+    </a>
+
+    <header class="mt-4">
+      <div class="flex flex-wrap gap-1.5">
+        {entry.data.tags.map((tag: string) => <span class="badge">{tag}</span>)}
+      </div>
+      <h1 class="mt-3 text-3xl font-bold text-slate-900 dark:text-white">{entry.data.title}</h1>
+      <p class="mt-2 text-lg text-slate-600 dark:text-slate-300">{entry.data.summary}</p>
+
+      <div class="mt-4 flex items-center gap-3 border-y border-slate-100 py-4 dark:border-slate-800">
+        {author && (
+          <a href={`/people/${author.slug}`} class="flex items-center gap-2">
+            <img
+              src={author.avatar}
+              alt=""
+              width="36"
+              height="36"
+              class="h-9 w-9 rounded-full object-cover"
+            />
+            <span class="text-sm font-medium text-slate-700 dark:text-slate-200">{author.name}</span>
+          </a>
+        )}
+        <span class="text-slate-300 dark:text-slate-700">&middot;</span>
+        <time datetime={entry.data.publishedAt.toISOString()} class="text-sm text-slate-500 dark:text-slate-400">
+          {formatter.format(entry.data.publishedAt)}
+        </time>
+        {entry.data.updatedAt && (
+          <span class="text-sm text-slate-400 dark:text-slate-500">
+            (updated {formatter.format(entry.data.updatedAt)})
+          </span>
+        )}
+      </div>
+    </header>
+
+    <div class="prose-caud mt-8">
+      <Content />
+    </div>
+
+    {entry.data.pdfRefs.length > 0 && (
+      <div class="mt-8 rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+        <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Downloads</p>
+        <ul class="mt-2 space-y-1">
+          {entry.data.pdfRefs.map((pdf: string) => (
+            <li>
+              <a href={pdf} class="text-sm text-brand-600 hover:underline dark:text-brand-400">
+                {pdf.split("/").pop()}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {related.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Related</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {related.map((r) => (
+            <ContentCard entry={r} basePath={basePath} />
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

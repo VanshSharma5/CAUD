@@ -1,0 +1,108 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ServiceCard from "@components/ServiceCard.astro";
+import WorkshopCard from "@components/WorkshopCard.astro";
+import {
+  listPublicProfiles,
+  resolvePersonSkills,
+} from "@lib/repositories/people.repository";
+import { listServicesByOwner } from "@lib/repositories/services.repository";
+import { workshops as allWorkshops } from "@data/workshops";
+
+export function getStaticPaths() {
+  return listPublicProfiles().map((person) => ({
+    params: { slug: person.slug },
+    props: { person },
+  }));
+}
+
+const { person } = Astro.props;
+const skills = resolvePersonSkills(person);
+const services = listServicesByOwner(person.id);
+const hostedWorkshops = allWorkshops.filter((w) => w.hostId === person.id);
+
+const roleLabels: Record<string, string> = {
+  "frontend-developer": "Frontend Developer",
+  "backend-developer": "Backend Developer",
+  "fullstack-developer": "Full-Stack Developer",
+  "ui-ux-designer": "UI/UX Designer",
+  "cloud-engineer": "Cloud Engineer",
+  "devops-engineer": "DevOps Engineer",
+  mentor: "Mentor",
+  student: "Student",
+  other: "Professional",
+};
+---
+
+<BaseLayout
+  title={person.name}
+  description={person.headline}
+  ogImage={person.avatar}
+  type="profile"
+  path={`/people/${person.slug}`}
+>
+  <div class="container-page max-w-3xl py-16">
+    <div class="flex items-center gap-5">
+      <img
+        src={person.avatar}
+        alt=""
+        width="80"
+        height="80"
+        class="h-20 w-20 rounded-full border border-slate-200 object-cover dark:border-slate-800"
+      />
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{person.name}</h1>
+        <p class="text-slate-500 dark:text-slate-400">
+          {person.roles.map((r) => roleLabels[r] ?? r).join(" · ")}
+        </p>
+        {person.location && (
+          <p class="text-sm text-slate-400 dark:text-slate-500">{person.location}</p>
+        )}
+      </div>
+    </div>
+
+    <p class="prose-caud mt-8">{person.bio}</p>
+
+    {skills.length > 0 && (
+      <div class="mt-6">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Skills</h2>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {skills.map((skill) => <span class="badge">{skill.label}</span>)}
+        </div>
+      </div>
+    )}
+
+    {person.social.length > 0 && (
+      <div class="mt-6 flex flex-wrap gap-3">
+        {person.social.map((link) => (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            {link.platform}
+          </a>
+        ))}
+      </div>
+    )}
+
+    {services.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Services offered</h2>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2">
+          {services.map((service) => <ServiceCard service={service} />)}
+        </div>
+      </section>
+    )}
+
+    {hostedWorkshops.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Workshops hosted</h2>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2">
+          {hostedWorkshops.map((workshop) => <WorkshopCard workshop={workshop} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

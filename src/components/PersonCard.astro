@@ -1,0 +1,49 @@
+---
+import type { Person } from "@schemas/person.schema";
+import { resolvePersonSkills } from "@lib/repositories/people.repository";
+
+interface Props {
+  person: Person;
+}
+const { person } = Astro.props;
+const skills = resolvePersonSkills(person).slice(0, 4);
+
+const roleLabels: Record<string, string> = {
+  "frontend-developer": "Frontend Developer",
+  "backend-developer": "Backend Developer",
+  "fullstack-developer": "Full-Stack Developer",
+  "ui-ux-designer": "UI/UX Designer",
+  "cloud-engineer": "Cloud Engineer",
+  "devops-engineer": "DevOps Engineer",
+  mentor: "Mentor",
+  student: "Student",
+  other: "Professional",
+};
+---
+
+<a href={`/people/${person.slug}`} class="card flex flex-col gap-4 p-5">
+  <div class="flex items-center gap-3">
+    <img
+      src={person.avatar}
+      alt=""
+      width="48"
+      height="48"
+      class="h-12 w-12 rounded-full border border-slate-200 object-cover dark:border-slate-800"
+      loading="lazy"
+    />
+    <div class="min-w-0">
+      <p class="truncate font-semibold text-slate-900 dark:text-white">{person.name}</p>
+      <p class="truncate text-sm text-slate-500 dark:text-slate-400">
+        {person.roles.map((r) => roleLabels[r] ?? r).join(" · ")}
+      </p>
+    </div>
+  </div>
+  <p class="line-clamp-2 text-sm text-slate-600 dark:text-slate-300">{person.headline}</p>
+  {skills.length > 0 && (
+    <div class="flex flex-wrap gap-1.5">
+      {skills.map((skill) => (
+        <span class="badge">{skill.label}</span>
+      ))}
+    </div>
+  )}
+</a>

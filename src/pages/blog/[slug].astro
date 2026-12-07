@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import ContentLayout from "@layouts/ContentLayout.astro";
+import { resolveRelated } from "@lib/repositories/content.repository";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("blogs");
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, allEntries: entries },
+  }));
+}
+
+const { entry, allEntries } = Astro.props;
+const related = resolveRelated(entry, allEntries);
+---
+
+<ContentLayout entry={entry} basePath="blog" related={related} />

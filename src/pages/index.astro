@@ -1,0 +1,88 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PersonCard from "@components/PersonCard.astro";
+import ServiceCard from "@components/ServiceCard.astro";
+import WorkshopCard from "@components/WorkshopCard.astro";
+import ContentCard from "@components/ContentCard.astro";
+import { siteConfig } from "@config/site";
+import { featureFlags } from "@config/features";
+import { listPublicProfiles } from "@lib/repositories/people.repository";
+import { listFeaturedServices } from "@lib/repositories/services.repository";
+import { listUpcomingWorkshops } from "@lib/repositories/workshops.repository";
+import { listPublished } from "@lib/repositories/content.repository";
+
+const people = listPublicProfiles().slice(0, 4);
+const featuredServices = listFeaturedServices().slice(0, 3);
+const upcomingWorkshops = featureFlags.workshops
+  ? listUpcomingWorkshops().slice(0, 3)
+  : [];
+const latestPosts = (await listPublished("blogs")).slice(0, 3);
+---
+
+<BaseLayout path="/">
+  <section class="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-white dark:border-slate-800 dark:from-slate-900 dark:to-slate-950">
+    <div class="container-page flex flex-col items-start gap-6 py-20">
+      <span class="badge">Prototype — dummy data throughout</span>
+      <h1 class="max-w-2xl text-4xl font-bold text-slate-900 dark:text-white sm:text-5xl">
+        {siteConfig.tagline}
+      </h1>
+      <p class="max-w-xl text-lg text-slate-600 dark:text-slate-300">
+        {siteConfig.description}
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/people" class="btn-primary">Browse the directory</a>
+        <a href="/services" class="btn-secondary">Explore services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16">
+    <div class="flex items-end justify-between">
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">Meet the people</h2>
+      <a href="/people" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">View all &rarr;</a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {people.map((person) => <PersonCard person={person} />)}
+    </div>
+  </section>
+
+  {featureFlags.services && featuredServices.length > 0 && (
+    <section class="border-y border-slate-200 bg-slate-50 py-16 dark:border-slate-800 dark:bg-slate-900/40">
+      <div class="container-page">
+        <div class="flex items-end justify-between">
+          <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">Featured services</h2>
+          <a href="/services" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">View all &rarr;</a>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredServices.map((service) => <ServiceCard service={service} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {featureFlags.workshops && upcomingWorkshops.length > 0 && (
+    <section class="container-page py-16">
+      <div class="flex items-end justify-between">
+        <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">Upcoming workshops</h2>
+        <a href="/workshops" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">View all &rarr;</a>
+      </div>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {upcomingWorkshops.map((workshop) => <WorkshopCard workshop={workshop} />)}
+      </div>
+    </section>
+  )}
+
+  {latestPosts.length > 0 && (
+    <section class="border-t border-slate-200 bg-slate-50 py-16 dark:border-slate-800 dark:bg-slate-900/40">
+      <div class="container-page">
+        <div class="flex items-end justify-between">
+          <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">From the blog</h2>
+          <a href="/blog" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">View all &rarr;</a>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {latestPosts.map((entry) => <ContentCard entry={entry} basePath="blog" />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { ContentType } from "@schemas/content.schema";
+import { resolveContentAuthor } from "@lib/repositories/content.repository";
+
+interface Props {
+  entry: CollectionEntry<ContentType>;
+  /** URL segment this type is served under, e.g. "blog" for the "blogs"
+   * collection (see src/pages/blog/index.astro) — kept as a prop instead of
+   * derived from the collection name so routes don't have to match 1:1. */
+  basePath: string;
+}
+const { entry, basePath } = Astro.props;
+const author = resolveContentAuthor(entry);
+
+const formatter = new Intl.DateTimeFormat("en", { dateStyle: "long" });
+---
+
+<a href={`/${basePath}/${entry.slug}`} class="card flex flex-col gap-3 p-5">
+  <div class="flex flex-wrap gap-1.5">
+    {entry.data.tags.slice(0, 3).map((tag: string) => (
+      <span class="badge">{tag}</span>
+    ))}
+  </div>
+  <h3 class="font-semibold text-slate-900 dark:text-white">{entry.data.title}</h3>
+  <p class="line-clamp-2 text-sm text-slate-600 dark:text-slate-300">{entry.data.summary}</p>
+  <div class="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    <span>{author ? author.name : "Unknown author"}</span>
+    <time datetime={entry.data.publishedAt.toISOString()}>
+      {formatter.format(entry.data.publishedAt)}
+    </time>
+  </div>
+</a>

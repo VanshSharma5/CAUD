@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ServiceCard from "@components/ServiceCard.astro";
+import { services } from "@data/services";
+
+const categoryLabels: Record<string, string> = {
+  development: "Development",
+  design: "Design",
+  "cloud-devops": "Cloud & DevOps",
+  mentoring: "Mentoring",
+  consulting: "Consulting",
+  audit: "Audit",
+};
+
+const categories = Array.from(new Set(services.map((s) => s.category)));
+---
+
+<BaseLayout
+  title="Services"
+  description="Development, design, cloud, and mentoring services offered by CAUD professionals."
+  path="/services"
+>
+  <div class="container-page py-16">
+    <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Services</h1>
+    <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">
+      {services.length} services across {categories.length} categories. Fictional prototype listings — see each service's "Contact" link for how an inquiry would reach its owner.
+    </p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </div>
+</BaseLayout>

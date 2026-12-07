@@ -1,0 +1,50 @@
+---
+import SEOHead from "@components/SEOHead.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import { siteConfig } from "@config/site";
+import { featureFlags } from "@config/features";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  type?: "website" | "article" | "profile";
+  noindex?: boolean;
+  path?: string;
+}
+
+const { title, description, ogImage, type, noindex } = Astro.props;
+const path = Astro.props.path ?? Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={siteConfig.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {featureFlags.rss && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={`${siteConfig.name} RSS Feed`}
+        href="/rss.xml"
+      />
+    )}
+    <SEOHead {title} {description} {ogImage} {type} {noindex} path={path} />
+    <!-- External, non-inline script so CSP's script-src stays 'self'-only
+         with no nonce bookkeeping — see public/scripts/theme-init.js -->
+    <script src="/scripts/theme-init.js" is:inline></script>
+  </head>
+  <body class="flex min-h-full flex-col">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
